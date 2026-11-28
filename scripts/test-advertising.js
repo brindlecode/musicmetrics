@@ -50,6 +50,10 @@ async function newPage(browser, opts) {
     await ctx.addInitScript((c) => { try { localStorage.setItem('mm-consent', JSON.stringify(c)); } catch (e) {} }, opts.consent);
   }
   if (opts.preview) await ctx.addInitScript(() => { try { localStorage.setItem('mm-ads-preview', 'on'); } catch (e) {} });
+  if (opts.live === false) {
+    // A live build omits the inline ?mm-ads-preview handling; mirror it for simulated non-live pages.
+    await ctx.addInitScript(() => { try { const q = location.search.match(/[?&]mm-ads-preview=(on|off)\b/); if (q) { if (q[1] === 'on') localStorage.setItem('mm-ads-preview', 'on'); else localStorage.removeItem('mm-ads-preview'); } } catch (e) {} });
+  }
   if (opts.tz) { /* timezone handled via context option below */ }
   await ctx.route('**/*', async (route) => {
     const u = new URL(route.request().url());
@@ -58,8 +62,10 @@ async function newPage(browser, opts) {
       if (!f) return route.fulfill({ status: 404, body: fs.readFileSync(path.join(PUB, '404.html')), contentType: MIME['.html'] });
       let body = fs.readFileSync(f);
       const ext = path.extname(f);
-      if (ext === '.html' && opts.live) {
-        body = body.toString().replace('"live":false', '"live":true');
+      if (ext === '.html' && opts.live === true) {
+        body = body.toString().replace('"live":false', '"live":true').replace('"preview":true', '"preview":false');
+      } else if (ext === '.html' && opts.live === false) {
+        body = body.toString().replace('"live":true', '"live":false').replace('"preview":false', '"preview":true');
       }
       return route.fulfill({ status: 200, body, contentType: MIME[ext] || 'application/octet-stream' });
     }
