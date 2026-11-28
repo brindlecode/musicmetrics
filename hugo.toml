@@ -263,9 +263,10 @@ summaryLength = 30
     version = 1
 
   [params.advertising.adsterra]
-    # Off until the live verification in ADSTERRA_INTEGRATION.md section 6 has
-    # passed (loader behaviour could not be inspected from the build machine).
-    enabled = false
+    # Live for all visitors (after consent) since 28 November 2026, at the
+    # owner's request. Emergency stop: set false and deploy, or pause the
+    # units in the Adsterra dashboard (instant) — see ADVERTISING_ROLLBACK.md.
+    enabled = true
     # While enabled = false, a browser that opened any page with
     # ?mm-ads-preview=on gets real ads (after consent) for owner checks;
     # ?mm-ads-preview=off ends it. Visitors are unaffected.
