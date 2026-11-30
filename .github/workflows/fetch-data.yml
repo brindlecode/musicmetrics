@@ -34,6 +34,7 @@ jobs:
         Fetch YouTube=${{ steps.youtube.outcome }}
         Fetch Apple Music=${{ steps.apple.outcome }}
         Fetch Deezer=${{ steps.deezer.outcome }}
+        Fetch Shazam=${{ steps.shazam.outcome }}
         Fetch Spotify artist ids=${{ steps.wikidata.outcome }}
         Fetch Last.fm=${{ steps.lastfm.outcome }}
         Build data=${{ steps.data.outcome }}
@@ -75,6 +76,11 @@ jobs:
       - name: Fetch Deezer
         id: deezer
         run: node scripts/fetch-deezer.js
+        continue-on-error: true
+
+      - name: Fetch Shazam
+        id: shazam
+        run: node scripts/fetch-shazam.js
         continue-on-error: true
 
       - name: Fetch Spotify artist ids (Wikidata, weekly)

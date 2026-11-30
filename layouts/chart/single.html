@@ -56,7 +56,7 @@
 
     {{ partial "chart-list.html" (dict "chart" $c "id" "chart-list" "ads" true "page" .) }}
 
-    <p class="note" style="margin-top:12px">{{ i18n (printf "source_%s" $ci.platform) }} {{ i18n "chart_legend" }}</p>
+    <p class="note" style="margin-top:12px">{{ i18n (printf "source_%s" $ci.platform) }}{{ with $c.source_url }} <a href="{{ . }}" target="_blank" rel="nofollow noopener">{{ (urls.Parse .).Host | strings.TrimPrefix "www." }}</a>{{ end }} {{ i18n "chart_legend" }}</p>
 
     {{ partial "faq.html" . }}
 

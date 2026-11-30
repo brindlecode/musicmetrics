@@ -11,7 +11,7 @@ En büyük müzik platformlarının herkese açık liste verilerini toplar, her 
 ## Burada neler bulabilirsiniz?
 
 - **[Global 200](/tr/charts/global/)** — takip ettiğimiz tüm listeleri birleştiren, dünyanın en popüler şarkılarının platformlar arası sıralaması.
-- **Ülke listeleri** — onlarca ülke için YouTube trend müzikler, Apple Music Top 100 (şarkılar ve albümler), Deezer Top 100 ve daha fazlası.
+- **Ülke listeleri** — onlarca ülke için YouTube trend müzikler, Apple Music Top 100 (şarkılar ve albümler), Deezer Top 100, Shazam Top 200 ve daha fazlası.
 - **Sanatçı sayfaları** — listeye giren her şarkı, her ülke, en iyi sıralar ve nereden dinlenebileceği.
 - **Şarkı sayfaları** — bir şarkının tüm listelerdeki sırası, YouTube izlenmeleri ve günlük izlenmeleri.
 - **[En çok izlenen müzik videoları](/tr/charts/youtube/most-viewed/)** — YouTube'un tüm zamanların rekorları ve Billion Views Club.
@@ -19,7 +19,7 @@ En büyük müzik platformlarının herkese açık liste verilerini toplar, her 
 
 ## Bağımsızlık
 
-MusicMetrics; YouTube, Google, Apple, Deezer, Spotify, Last.fm veya herhangi bir plak şirketiyle bağlantılı değildir, bunlar tarafından onaylanmaz ya da desteklenmez. Tüm ticari markalar sahiplerine aittir. Yalnızca platformların herkese açık olarak sunduğu verileri kullanır ve orijinal kaynağa bağlantı veririz.
+MusicMetrics; YouTube, Google, Apple, Shazam, Deezer, Spotify, Last.fm veya herhangi bir plak şirketiyle bağlantılı değildir, bunlar tarafından onaylanmaz ya da desteklenmez. Tüm ticari markalar sahiplerine aittir. Yalnızca platformların herkese açık olarak sunduğu verileri kullanır ve orijinal kaynağa bağlantı veririz.
 
 ## Nasıl gelir elde ediyoruz?
 

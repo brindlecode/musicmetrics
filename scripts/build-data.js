@@ -33,8 +33,10 @@ const STORE_DIR = path.join(path.dirname(HISTORY_DIR));
 const STORE_CHARTS = path.join(STORE_DIR, 'charts');
 const WEEKLY_STORE = path.join(STORE_DIR, 'weekly');
 
-const PLATFORM_WEIGHT = { youtube: 1, apple: 1, itunes: 0.6, deezer: 0.6, lastfm: 0.5 };
-const PLATFORMS = ['youtube', 'apple', 'itunes', 'apple-albums', 'deezer', 'lastfm'];
+// Shazam counts discovery (searches over 7 days), not plays: it gets its own
+// charts, song positions and pages, but adds nothing to the Global 200.
+const PLATFORM_WEIGHT = { youtube: 1, apple: 1, itunes: 0.6, deezer: 0.6, lastfm: 0.5, shazam: 0 };
+const PLATFORMS = ['youtube', 'apple', 'itunes', 'apple-albums', 'deezer', 'shazam', 'lastfm'];
 
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
@@ -271,6 +273,7 @@ async function main() {
       id: c.id, platform: c.platform, type: c.type, country: c.country,
       updated: c._prev ? c.updated : c.fetched, total: norm.length, items: norm,
     };
+    for (const f of ['period', 'source_url', 'playlist']) if (c[f]) out[c.id][f] = c[f];
 
     // ---- aggregate
     for (const r of norm) {
@@ -467,7 +470,8 @@ async function main() {
     if (s) {
       songsOut[k] = {
         ...base, title: s.title, artist: s.artist, artists: s.artists.map(credit),
-        image: s.image, image_large: s.image_large || s.image, grank: s.grank,
+        // Songs charting only on Shazam (no artwork) keep the catalog's artwork.
+        image: s.image || c.img || '', image_large: s.image_large || s.image || c.imgL || c.img || '', grank: s.grank,
         links: s.links, video_id: s.video_id || null, views: s.views || null, views_day: s.views_day || null,
         views_week: (s.video_id && yt.weekly[s.video_id]) || null,
         genre: s.genre || '', release: s.release || '', album: s.album || '', explicit: !!s.explicit,
@@ -490,7 +494,11 @@ async function main() {
   // Link chart rows to pages that exist (and say whether they are translated).
   for (const ch of Object.values(out)) {
     for (const r of ch.items) {
-      if (ch.type !== 'albums' && songsOut[r.key]) { r.song = songsOut[r.key].slug; r.sl = songsOut[r.key].loc; }
+      if (ch.type !== 'albums' && songsOut[r.key]) {
+        r.song = songsOut[r.key].slug; r.sl = songsOut[r.key].loc;
+        // Shazam rows have no artwork: use the song's (Apple/Deezer/YouTube).
+        if (!r.image && songsOut[r.key].image) r.image = songsOut[r.key].image;
+      }
       r.artists = r.artists.map(credit);
     }
   }

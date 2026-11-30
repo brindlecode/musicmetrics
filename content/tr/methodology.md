@@ -14,6 +14,7 @@ Bu sayfa, rakamlarımızın tam olarak nereden geldiğini ve nasıl hesaplandı�
 | Apple Music | "En Çok Dinlenen" şarkılar ve albümler (resmi Apple Marketing Tools RSS) | ~170 mağaza, ilk 100 |
 | iTunes | En çok satan şarkılar (resmi iTunes Store RSS) | ~170 mağaza, ilk 100 |
 | Deezer | Deezer Charts tarafından yayımlanan resmi "Top &lt;Ülke&gt;" çalma listeleri (herkese açık Deezer API) | Dünya geneli + ülke listeleri, ilk 100 |
+| Shazam | Son 7 günde en çok Shazam'lanan şarkılar (Shazam'ın herkese açık liste dosyaları) | Dünya geneli + 70 ülke, ilk 200 |
 | Last.fm | Dinleyici sayısına göre en popüler şarkılar (resmi Last.fm API), etkinleştirildiğinde | Dünya geneli + ülkeler |
 
 Tüm veriler **her gün** otomatik olarak toplanır. Bir kaynak geçici olarak erişilemez durumdaysa, son başarılı sürüm en fazla 5 gün boyunca saklanır ve zaman damgasıyla açıkça belirtilir.
@@ -33,7 +34,7 @@ Her şarkı listesindeki her sıra puan kazanır:
 
 Burada *N* listenin uzunluğudur (50 veya 100). Üs, üst sıraları düz bir doğrunun yapacağından daha fazla ödüllendirir.
 
-- **Platform ağırlığı:** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5.
+- **Platform ağırlığı:** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5. Shazam listeleri dinlemeyi değil keşfi ölçtüğü için ayrı gösterilir ve Global 200'e katılmaz.
 - **Pazar ağırlığı:** her ülkenin kayıtlı müzik pazarının büyüklüğüne göre — ABD 3,0; Japonya, Birleşik Krallık, Almanya 2,5; Fransa, Güney Kore, Brezilya, Kanada, Avustralya 2,0; Meksika, İtalya, İspanya, Hindistan 1,6; Hollanda 1,5; İsveç, Endonezya, Türkiye 1,4; Filipinler, Polonya 1,3; diğer tüm ülkeler 1,0. Dünya geneli listeler 3,0 sayılır.
 
 Bir şarkının puanları tüm listelerde toplanır ve en yüksek 200 toplam, Global 200'ü oluşturur. **Puan** sütunu, 1 numaralı şarkıya (= 100) göre gösterilir.

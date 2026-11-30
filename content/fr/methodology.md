@@ -14,6 +14,7 @@ Cette page explique précisément d'où viennent nos chiffres et comment ils son
 | Apple Music | Titres et albums « Most Played » (flux RSS officiel Apple Marketing Tools) | ~170 storefronts, top 100 |
 | iTunes | Titres les plus vendus (flux RSS officiel de l'iTunes Store) | ~170 storefronts, top 100 |
 | Deezer | Playlists officielles « Top &lt;Pays&gt; » publiées par Deezer Charts (API publique Deezer) | Monde + classements par pays, top 100 |
+| Shazam | Titres les plus shazamés des 7 derniers jours (fichiers publics des classements Shazam) | Monde + 70 pays, top 200 |
 | Last.fm | Top titres par auditeurs (API officielle Last.fm), lorsqu'elle est activée | Monde + pays |
 
 Toutes les données sont collectées automatiquement **chaque jour**. Si une source est temporairement indisponible, la dernière version récupérée avec succès est conservée jusqu'à 5 jours, avec un horodatage bien visible.
@@ -33,7 +34,7 @@ Chaque position dans chaque classement de titres rapporte des points :
 
 où *N* est la longueur du classement (50 ou 100). L'exposant récompense davantage les premières places qu'une simple droite.
 
-- **Poids de la plateforme :** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5.
+- **Poids de la plateforme :** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5. Les classements Shazam mesurent la découverte et non l'écoute : ils sont affichés à part et ne comptent pas dans le Global 200.
 - **Poids du marché :** selon la taille de chaque marché de la musique enregistrée – États-Unis 3,0 ; Japon, Royaume-Uni, Allemagne 2,5 ; France, Corée du Sud, Brésil, Canada, Australie 2,0 ; Mexique, Italie, Espagne, Inde 1,6 ; Pays-Bas 1,5 ; Suède, Indonésie, Turquie 1,4 ; Philippines, Pologne 1,3 ; tous les autres pays 1,0. Les classements mondiaux comptent pour 3,0.
 
 Les points d'un titre sont additionnés sur tous les classements, et les 200 meilleurs totaux forment le Global 200. La colonne **points** est affichée par rapport au titre n° 1 (= 100).

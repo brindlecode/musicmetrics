@@ -11,7 +11,7 @@ Wir erfassen öffentliche Chartdaten der größten Musikplattformen, speichern l
 ## Was du hier findest
 
 - **[Global 200](/de/charts/global/)** – unser plattformübergreifendes Ranking der beliebtesten Songs der Welt, das alle erfassten Charts kombiniert.
-- **Länder-Charts** – YouTube-Musiktrends, Apple Music Top 100 (Songs und Alben), Deezer Top 100 und mehr für Dutzende Länder.
+- **Länder-Charts** – YouTube-Musiktrends, Apple Music Top 100 (Songs und Alben), Deezer Top 100, Shazam Top 200 und mehr für Dutzende Länder.
 - **Künstlerseiten** – jeder Song in den Charts, jedes Land, beste Platzierungen und wo man reinhören kann.
 - **Songseiten** – die Platzierung eines Songs in jeder Chart, seine YouTube-Aufrufe und Tagesaufrufe.
 - **[Meistgesehene Musikvideos](/de/charts/youtube/most-viewed/)** – die YouTube-Rekorde aller Zeiten und der Billion Views Club.
@@ -19,7 +19,7 @@ Wir erfassen öffentliche Chartdaten der größten Musikplattformen, speichern l
 
 ## Unabhängigkeit
 
-MusicMetrics ist weder mit YouTube, Google, Apple, Deezer, Spotify, Last.fm noch mit einem Plattenlabel verbunden und wird von diesen weder unterstützt noch gesponsert. Alle Marken gehören ihren jeweiligen Inhabern. Wir verwenden ausschließlich Daten, die die Plattformen öffentlich zugänglich machen, und verlinken auf die Originalquelle.
+MusicMetrics ist weder mit YouTube, Google, Apple, Shazam, Deezer, Spotify, Last.fm noch mit einem Plattenlabel verbunden und wird von diesen weder unterstützt noch gesponsert. Alle Marken gehören ihren jeweiligen Inhabern. Wir verwenden ausschließlich Daten, die die Plattformen öffentlich zugänglich machen, und verlinken auf die Originalquelle.
 
 ## Wie wir uns finanzieren
 

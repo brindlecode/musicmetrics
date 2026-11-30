@@ -11,7 +11,7 @@ We collect public chart data from the biggest music platforms, keep a long-term 
 ## What you can find here
 
 - **[Global 200](/charts/global/)** — our cross-platform ranking of the most popular songs in the world, combining every chart we track.
-- **Country charts** — YouTube trending music, Apple Music Top 100 (songs and albums), Deezer Top 100 and more, for dozens of countries.
+- **Country charts** — YouTube trending music, Apple Music Top 100 (songs and albums), Deezer Top 100, Shazam Top 200 and more, for dozens of countries.
 - **Artist pages** — every charting song, every country, best positions and where to listen.
 - **Song pages** — a song's position in every chart, its YouTube views and daily views.
 - **[Most viewed music videos](/charts/youtube/most-viewed/)** — YouTube's all-time records and the Billion Views Club.
@@ -19,7 +19,7 @@ We collect public chart data from the biggest music platforms, keep a long-term 
 
 ## Independence
 
-MusicMetrics is not affiliated with, endorsed by or sponsored by YouTube, Google, Apple, Deezer, Spotify, Last.fm or any record label. All trademarks belong to their owners. We only use data that the platforms make publicly available, and we link back to the original source.
+MusicMetrics is not affiliated with, endorsed by or sponsored by YouTube, Google, Apple, Shazam, Deezer, Spotify, Last.fm or any record label. All trademarks belong to their owners. We only use data that the platforms make publicly available, and we link back to the original source.
 
 ## How we make money
 

@@ -56,7 +56,7 @@
   {{- with $top.image }}{{ $img = . }}{{ end -}}
 {{- else if eq .Type "charts" -}}
   {{- if eq .Layout "platform" -}}
-    {{- $pn := index (dict "youtube" "YouTube" "apple" "Apple Music" "apple-albums" "Apple Music" "itunes" "iTunes" "deezer" "Deezer" "lastfm" "Last.fm") .Params.platform -}}
+    {{- $pn := index (dict "youtube" "YouTube" "apple" "Apple Music" "apple-albums" "Apple Music" "itunes" "iTunes" "deezer" "Deezer" "shazam" "Shazam" "lastfm" "Last.fm") .Params.platform -}}
     {{- $t = i18n (printf "seo_title_hub_%s" .Params.platform) (dict "Platform" $pn) -}}
     {{- $d = i18n "seo_desc_hub" (dict "Platform" $pn) -}}
   {{- else -}}

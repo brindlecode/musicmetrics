@@ -105,7 +105,7 @@
     {{- end }}
 
     <h3 style="margin:28px 0 10px">Platformlar</h3>
-    {{- $names := dict "youtube" "YouTube" "apple" "Apple Music" "apple-albums" "Apple Music albüm" "itunes" "iTunes" "deezer" "Deezer" "lastfm" "Last.fm" -}}
+    {{- $names := dict "youtube" "YouTube" "apple" "Apple Music" "apple-albums" "Apple Music albüm" "itunes" "iTunes" "deezer" "Deezer" "shazam" "Shazam" "lastfm" "Last.fm" -}}
     {{- $stale := slice -}}
     {{- range $id, $c := site.Data.charts }}{{ if and $c.updated (gt (sub $updated.Unix (time.AsTime $c.updated).Unix) 172800) }}{{ $stale = $stale | append $id }}{{ end }}{{ end }}
     <div class="table-wrap">
