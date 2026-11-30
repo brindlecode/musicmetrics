@@ -11,7 +11,7 @@ MusicMetricsは、計測できるすべての国について、毎日ひとつ�
 ## このサイトでわかること
 
 - **[Global 200](/ja/charts/global/)**：集計対象のすべてのチャートを統合した、世界で最も人気の曲のクロスプラットフォームランキング。
-- **国別チャート**：YouTube急上昇音楽、Apple Music Top 100（曲・アルバム）、Deezer Top 100など、数十か国のチャート。
+- **国別チャート**：YouTube急上昇音楽、Apple Music Top 100（曲・アルバム）、Deezer Top 100、Shazam Top 200など、数十か国のチャート。
 - **アーティストページ**：チャートイン中のすべての曲、すべての国、最高順位、そして聴ける場所。
 - **曲ページ**：各チャートでの順位、YouTube再生回数と1日の再生回数。
 - **[再生回数の多いミュージックビデオ](/ja/charts/youtube/most-viewed/)**：YouTubeの歴代記録とBillion Views Club。
@@ -19,7 +19,7 @@ MusicMetricsは、計測できるすべての国について、毎日ひとつ�
 
 ## 独立性
 
-MusicMetricsは、YouTube、Google、Apple、Deezer、Spotify、Last.fm、およびいかなるレコード会社とも提携しておらず、承認や後援も受けていません。すべての商標はそれぞれの所有者に帰属します。当サイトは各プラットフォームが公開しているデータのみを使用し、元の情報源へのリンクを掲載しています。
+MusicMetricsは、YouTube、Google、Apple、Shazam、Deezer、Spotify、Last.fm、およびいかなるレコード会社とも提携しておらず、承認や後援も受けていません。すべての商標はそれぞれの所有者に帰属します。当サイトは各プラットフォームが公開しているデータのみを使用し、元の情報源へのリンクを掲載しています。
 
 ## 収益について
 

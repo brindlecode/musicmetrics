@@ -14,6 +14,7 @@ Esta página explica exatamente de onde vêm nossos números e como eles são ca
 | Apple Music | Músicas e álbuns "Most Played" (RSS oficial do Apple Marketing Tools) | ~170 lojas, top 100 |
 | iTunes | Músicas mais vendidas (RSS oficial da iTunes Store) | ~170 lojas, top 100 |
 | Deezer | Playlists oficiais "Top &lt;País&gt;" publicadas pelo Deezer Charts (API pública do Deezer) | Mundial + paradas por país, top 100 |
+| Shazam | Músicas mais shazamadas dos últimos 7 dias (arquivos públicos das paradas do Shazam) | Mundial + 70 países, top 200 |
 | Last.fm | Músicas mais ouvidas por número de ouvintes (API oficial do Last.fm), quando ativado | Mundial + países |
 
 Todos os dados são coletados automaticamente **diariamente**. Se uma fonte ficar temporariamente indisponível, a última versão bem-sucedida é mantida por até 5 dias, com data e hora claramente indicadas.
@@ -33,7 +34,7 @@ Cada posição em cada parada de músicas rende pontos:
 
 em que *N* é o tamanho da parada (50 ou 100). O expoente valoriza as primeiras posições mais do que uma linha reta faria.
 
-- **Peso da plataforma:** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5.
+- **Peso da plataforma:** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5. As paradas do Shazam medem descoberta, não audição, por isso aparecem separadas e não contam para o Global 200.
 - **Peso do mercado:** com base no tamanho de cada mercado de música gravada — Estados Unidos 3,0; Japão, Reino Unido, Alemanha 2,5; França, Coreia do Sul, Brasil, Canadá, Austrália 2,0; México, Itália, Espanha, Índia 1,6; Países Baixos 1,5; Suécia, Indonésia, Turquia 1,4; Filipinas, Polônia 1,3; todos os demais países 1,0. Paradas mundiais contam como 3,0.
 
 Os pontos de uma música são somados em todas as paradas, e os 200 maiores totais formam o Global 200. A coluna de **pontos** é exibida em relação à música nº 1 (= 100).

@@ -11,7 +11,7 @@ Recopilamos datos públicos de las listas de las mayores plataformas de música,
 ## Qué encontrarás aquí
 
 - **[Global 200](/es/charts/global/)**: nuestro ranking multiplataforma de las canciones más populares del mundo, que combina todas las listas que seguimos.
-- **Listas por país**: tendencias musicales de YouTube, Apple Music Top 100 (canciones y álbumes), Deezer Top 100 y más, en decenas de países.
+- **Listas por país**: tendencias musicales de YouTube, Apple Music Top 100 (canciones y álbumes), Deezer Top 100, Shazam Top 200 y más, en decenas de países.
 - **Páginas de artistas**: cada canción en listas, cada país, las mejores posiciones y dónde escucharla.
 - **Páginas de canciones**: la posición de una canción en cada lista, sus vistas en YouTube y sus vistas diarias.
 - **[Vídeos musicales más vistos](/es/charts/youtube/most-viewed/)**: los récords históricos de YouTube y el Billion Views Club.
@@ -19,7 +19,7 @@ Recopilamos datos públicos de las listas de las mayores plataformas de música,
 
 ## Independencia
 
-MusicMetrics no está afiliada, respaldada ni patrocinada por YouTube, Google, Apple, Deezer, Spotify, Last.fm ni ningún sello discográfico. Todas las marcas pertenecen a sus propietarios. Solo usamos datos que las plataformas ponen a disposición del público y enlazamos siempre a la fuente original.
+MusicMetrics no está afiliada, respaldada ni patrocinada por YouTube, Google, Apple, Shazam, Deezer, Spotify, Last.fm ni ningún sello discográfico. Todas las marcas pertenecen a sus propietarios. Solo usamos datos que las plataformas ponen a disposición del público y enlazamos siempre a la fuente original.
 
 ## Cómo nos financiamos
 

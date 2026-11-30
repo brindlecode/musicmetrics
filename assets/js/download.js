@@ -8,7 +8,7 @@
   var BRAND = { ink: 'FF141412', paper: 'FFF4F2EC', rule: 'FFD9D4C8', accent: 'FF1F3DFF', muted: 'FF6B675E', up: 'FF0A8047', down: 'FFC42B2B' };
   var METRICS = {
     youtube: ['views', 'views_day'], musicmetrics: ['points', 'charts'], lastfm: ['listeners'],
-    apple: ['genre'], 'apple-albums': ['genre'], deezer: ['album'], itunes: []
+    apple: ['genre'], 'apple-albums': ['genre'], deezer: ['album'], itunes: [], shazam: []
   };
   var NUMERIC = { views: 1, views_day: 1, points: 1, charts: 1, listeners: 1 };
 

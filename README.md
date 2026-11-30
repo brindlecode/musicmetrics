@@ -1,6 +1,6 @@
 # MusicMetrics
 
-> Live music charts & streaming statistics for every country — YouTube, Apple Music, Deezer (and optionally Last.fm) — plus the cross-platform **Global 200**. https://musicmetrics.net
+> Live music charts & streaming statistics for every country — YouTube, Apple Music, Deezer, Shazam (and optionally Last.fm) — plus the cross-platform **Global 200**. https://musicmetrics.net
 
 ## How it works
 
@@ -9,7 +9,8 @@ GitHub Actions (daily)                                      Netlify (static host
   scripts/fetch-youtube.js  ─┐                                        ▲
   scripts/fetch-apple.js    ─┼─► store/raw ─► scripts/build-data.js ─┤  hugo --minify ─► public/ ─► netlify deploy
   scripts/fetch-deezer.js   ─┤              (history, Global 200,     │
-  scripts/fetch-lastfm.js   ─┘               artists, songs, weekly)  └─► data/*.json (generated, not committed)
+  scripts/fetch-shazam.js   ─┤               artists, songs, weekly)  │
+  scripts/fetch-lastfm.js   ─┘                                        └─► data/*.json (generated, not committed)
 ```
 
 - **Static site generator:** Hugo extended 0.142 — pages for charts, countries, artists, songs and weekly recaps are generated from `data/*.json` by content adapters (`content/_gen/**/_content.gotmpl`), so no content files are committed per artist/song.
@@ -28,6 +29,7 @@ GitHub Actions (daily)                                      Netlify (static host
 | YouTube Data API v3 (trending music in every region, views of up to 60,000 videos incl. every music video on known artist channels, channels) — free quota, never billed; capped at 5,000 of 10,000 units/day | `YOUTUBE_API_KEY` | `fetch-youtube.js` |
 | Apple Music "Most Played" RSS (songs + albums) + iTunes top songs, ~170 storefronts | no | `fetch-apple.js` |
 | Deezer API (Deezer Charts playlists, artist fans) | no | `fetch-deezer.js` |
+| Shazam charts — the public CSV behind "Download CSV" on shazam.com/charts (`/services/charts/csv/top-200/<country>`), countries from `/services/charts/locations`: world + 70 countries, top 200, songs ranked by Shazams over the past 7 days. Rank/artist/title only (artwork is taken from the other platforms); own charts and song positions, **not** part of the Global 200 (weight 0). Unofficial endpoint: if it fails, the last good copy is kept for 5 days | no | `fetch-shazam.js` |
 | Wikidata (Spotify artist ids, P1902, CC0 — weekly; used only for direct Spotify links and the click-to-load official embed, no Spotify data is collected) | no | `fetch-wikidata-spotify.js` |
 | Spotify weekly charts — CSVs downloaded **by hand** from charts.spotify.com ("Download CSV") into `spotify/weekly/`; top 20 songs / top 10 artists shown, no stream counts, not part of the Global 200. Owner checklist and upload link: `/admin/` | no | `scripts/lib/spotify-weekly.js` |
 | Last.fm API (optional) | `LASTFM_API_KEY` | `fetch-lastfm.js` |
@@ -53,7 +55,7 @@ GitHub Actions (daily)                                      Netlify (static host
 ## Local development
 
 ```bash
-node scripts/fetch-apple.js && node scripts/fetch-deezer.js        # no keys needed
+node scripts/fetch-apple.js && node scripts/fetch-deezer.js && node scripts/fetch-shazam.js   # no keys needed
 YOUTUBE_API_KEY=xxx node scripts/fetch-youtube.js
 node scripts/build-data.js            # add --offline to skip Deezer artist lookups
 hugo server                           # http://localhost:1313

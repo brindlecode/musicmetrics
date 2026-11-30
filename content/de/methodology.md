@@ -14,6 +14,7 @@ Diese Seite erklärt genau, woher unsere Zahlen stammen und wie sie berechnet we
 | Apple Music | „Meistgespielte“ Songs und Alben (offizieller RSS-Feed der Apple Marketing Tools) | ~170 Storefronts, Top 100 |
 | iTunes | Meistverkaufte Songs (offizieller iTunes-Store-RSS) | ~170 Storefronts, Top 100 |
 | Deezer | Offizielle „Top &lt;Land&gt;“-Playlists von Deezer Charts (öffentliche Deezer API) | Weltweit + Länder-Charts, Top 100 |
+| Shazam | Meistgeshazamte Songs der letzten 7 Tage (öffentliche Chart-Dateien von Shazam) | Weltweit + 70 Länder, Top 200 |
 | Last.fm | Top-Tracks nach Hörern (offizielle Last.fm API), sofern aktiviert | Weltweit + Länder |
 
 Alle Daten werden automatisch **täglich** erfasst. Ist eine Quelle vorübergehend nicht erreichbar, bleibt die letzte erfolgreiche Version bis zu 5 Tage bestehen und ist mit einem deutlichen Zeitstempel versehen.
@@ -33,7 +34,7 @@ Jede Platzierung in jeder Song-Chart bringt Punkte:
 
 Dabei ist *N* die Länge der Chart (50 oder 100). Der Exponent belohnt Spitzenplätze stärker, als es eine gerade Linie täte.
 
-- **Plattformgewicht:** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5.
+- **Plattformgewicht:** YouTube 1,0, Apple Music 1,0, iTunes 0,6, Deezer 0,6, Last.fm 0,5. Shazam-Charts messen Entdeckung statt Hören; sie werden daher separat gezeigt und zählen nicht für die Global 200.
 - **Marktgewicht:** basiert auf der Größe des jeweiligen Musikmarkts – USA 3,0; Japan, Vereinigtes Königreich, Deutschland 2,5; Frankreich, Südkorea, Brasilien, Kanada, Australien 2,0; Mexiko, Italien, Spanien, Indien 1,6; Niederlande 1,5; Schweden, Indonesien, Türkei 1,4; Philippinen, Polen 1,3; alle anderen Länder 1,0. Weltweite Charts zählen 3,0.
 
 Die Punkte eines Songs werden über alle Charts summiert, und die 200 höchsten Summen bilden die Global 200. Die Spalte **Punkte** wird relativ zum Nummer-eins-Song (= 100) angezeigt.
