@@ -12,7 +12,7 @@ set -uo pipefail
 TITLE="${TITLE:-Nightly update needs attention}"
 failed=$(printf '%s\n' "${OUTCOMES:-}" | sed -n 's/^\(.*\)=failure$/\1/p')
 if [ "${JOB_STATUS:-success}" != "success" ] && [ -z "$failed" ]; then
-  failed="The update job ended as \"${JOB_STATUS}\" (cancelled, or over its 120-minute limit)"
+  failed="The update job ended as \"${JOB_STATUS}\" (cancelled, or over its time limit)"
 fi
 
 if [ -z "$failed" ] && [ -z "${BIG:-}" ]; then

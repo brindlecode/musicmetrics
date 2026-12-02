@@ -48,11 +48,22 @@ jobs:
           now=$(date -u +%s); cutoff=$(TZ=Europe/Istanbul date -d 'today 02:00' +%s)
           [ "$now" -lt "$cutoff" ] && cutoff=$((cutoff - 86400))
           since=$(date -u -d "@$cutoff" +%Y-%m-%dT%H:%M:%SZ)
-          others=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-data.yml/runs?per_page=50&created=>=$since" \
-            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)
-                   | select(.status != \"completed\" or .conclusion == \"success\")
-                   | \"\(.run_number) \(.event) \(.status) \(.conclusion // \"\")\"] | .[]") || {
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-data.yml/runs?per_page=50&created=>=$since" \
+            --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID)
+                  | select(.status != \"completed\" or .conclusion == \"success\")
+                  | \"\(.id) \(.run_number) \(.event) \(.status)\"") || {
             echo "::warning::Could not list runs; running to be safe."; echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          others=""
+          while read -r id num ev st; do
+            [ -z "$id" ] && continue
+            # A backup run that this gate skipped also ends as "success": count
+            # a finished run only if its update job really ran and succeeded.
+            if [ "$st" = "completed" ]; then
+              u=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name == "update") | .conclusion') || u=""
+              [ "$u" = "success" ] || continue
+            fi
+            others+="#$num $ev $st"$'\n'
+          done <<< "$runs"
           if [ -n "$others" ]; then
             echo "Already running or done since $since:"; echo "$others"; echo "run=false" >> "$GITHUB_OUTPUT"
           else
