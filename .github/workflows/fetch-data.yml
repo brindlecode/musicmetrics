@@ -1,10 +1,17 @@
 name: Update charts & deploy
 
 on:
+  # The nightly update starts at 02:00 Türkiye time (23:00 UTC). GitHub's own
+  # schedule is best effort: in Nov-Dec 2026 it fired 3-14 hours late and on
+  # 2026-12-01 not at all. So the run is started on time from outside by a
+  # workflow_dispatch at 02:00 TSİ (a scheduled task; see README → Nightly update),
+  # and these crons are only backups. The "gate" job below skips a backup when
+  # a run since the last 02:00 TSİ is already running or has succeeded, so a
+  # failed or missing nightly run is retried, and a good one is never repeated.
   schedule:
-    # Once a day. GitHub has been starting this schedule ~3 h late (22:03 UTC fired at
-    # 01:03-01:17 UTC), so it is set to 19:03 UTC to land near 01:00 in Türkiye.
-    - cron: '3 19 * * *'
+    - cron: '7 23 * * *'    # 02:07 TSİ
+    - cron: '37 1 * * *'    # 04:37 TSİ
+    - cron: '17 4 * * *'    # 07:17 TSİ
   workflow_dispatch:
     inputs:
       deploy:
@@ -15,16 +22,50 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: update-charts-${{ github.ref }}
-  cancel-in-progress: false
-
 env:
   HUGO_VERSION: '0.142.0'
 
 jobs:
-  update:
+  # Backup crons only: run unless tonight's update is already running or done.
+  gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Is tonight's update already running or done?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then
+            echo "Started by $EVENT: run."; echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # The last 02:00 in Türkiye (UTC+3, no daylight saving).
+          now=$(date -u +%s); cutoff=$(TZ=Europe/Istanbul date -d 'today 02:00' +%s)
+          [ "$now" -lt "$cutoff" ] && cutoff=$((cutoff - 86400))
+          since=$(date -u -d "@$cutoff" +%Y-%m-%dT%H:%M:%SZ)
+          others=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-data.yml/runs?per_page=50&created=>=$since" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)
+                   | select(.status != \"completed\" or .conclusion == \"success\")
+                   | \"\(.run_number) \(.event) \(.status) \(.conclusion // \"\")\"] | .[]") || {
+            echo "::warning::Could not list runs; running to be safe."; echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          if [ -n "$others" ]; then
+            echo "Already running or done since $since:"; echo "$others"; echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing since $since: run."; echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  update:
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: update-charts-${{ github.ref }}
+      cancel-in-progress: false
     # Uploading ~200,000 changed files to Netlify alone takes 45-90 minutes.
     timeout-minutes: 210
     # Read by the "report" job below.
@@ -197,8 +238,8 @@ jobs:
   # failure never goes unnoticed again; the repository owner gets an email.
   # A separate job, so it still runs when "update" hits its time limit.
   report:
-    needs: update
-    if: ${{ always() }}
+    needs: [gate, update]
+    if: ${{ always() && needs.gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
