@@ -20,7 +20,7 @@ GitHub Actions (daily)                                      Netlify (static host
 - **SEO/AEO/GEO:** localized titles & descriptions, hreflang, canonical, JSON-LD (Organization, WebSite+SearchAction, BreadcrumbList, ItemList, Dataset, MusicGroup, MusicRecording, Article, FAQPage), answer boxes, `llms.txt` with live data, sitemap per language, IndexNow ping, AI crawlers allowed in `robots.txt`.
 
 - **Storage:** `store/` lives on the `store` branch (one fresh commit per day, so history never piles up; daily backups are kept 30 days as workflow artifacts). Check it out with `git worktree add store store` for local work. It holds: `history/` (positions), `catalog/` (every song & artist that ever charted, split in `songs/` 16 files and `artists/` 4 files to stay under GitHub's 100 MB file limit — pages stay online for 180 days after they leave the charts), `charts/` (last good copy of every chart, used if a source fails), `weekly/` (weekly recap archive), `cache/`. `data/` is regenerated from it on every build (`node scripts/build-data.js --offline` needs no network).
-- **Schedule:** once a day (22:03 UTC, 01:03 in Türkiye).
+- **Schedule (nightly update):** starts every night at **02:00 Türkiye time** (23:00 UTC). GitHub's own `schedule` trigger is unreliable (in Nov–Dec 2026 it fired 3–14 hours late, and on 2026-12-01 not at all), so a Claude Code scheduled task calls `workflow_dispatch` at 02:00 TSİ. The workflow's crons (02:07, 04:37, 07:17 TSİ) are only backups: its `gate` job skips them when a run since the last 02:00 TSİ is already running or has succeeded, and runs them when tonight's run is missing or failed. Start a run by hand any time with *Actions → Update charts & deploy → Run workflow*.
 
 ## Data sources (all free)
 
