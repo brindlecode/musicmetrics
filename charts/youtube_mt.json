@@ -1,0 +1,12 @@
+{
+"id": "youtube_mt",
+"platform": "youtube",
+"type": "videos",
+"country": "mt",
+"updated": "2026-12-19T06:54:49.162Z",
+"total": 2,
+"items": [
+{"rank":1,"title":"Echo","artist":"NOVEMBER KID","key":"november-kid--echo","artists":[{"n":"NOVEMBER KID","s":"november-kid","page":true,"loc":true}],"image":"https://i.ytimg.com/vi/iXIv2XoADUo/mqdefault.jpg","url":"https://www.youtube.com/watch?v=iXIv2XoADUo","change":0,"peak":1,"days":5,"video_id":"iXIv2XoADUo","views":4553603,"views_day":337221,"song":"november-kid-echo","sl":true},
+{"rank":2,"title":"The Aura Farmer ft. Larper Larry","artist":"TAF","key":"taf--the-aura-farmer","artists":[{"n":"TAF","s":"taf","page":true,"loc":true},{"n":"Larper Larry","s":"larper-larry","page":true,"loc":false}],"image":"https://i.ytimg.com/vi/RVsMPZ-EE5Y/mqdefault.jpg","url":"https://www.youtube.com/watch?v=RVsMPZ-EE5Y","change":0,"peak":1,"days":34,"video_id":"RVsMPZ-EE5Y","views":13120826,"views_day":114508,"song":"taf-the-aura-farmer","sl":true}
+]
+}
