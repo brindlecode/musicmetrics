@@ -77,8 +77,13 @@ jobs:
     concurrency:
       group: update-charts-${{ github.ref }}
       cancel-in-progress: false
-    # Uploading ~200,000 changed files to Netlify alone takes 45-90 minutes.
-    timeout-minutes: 210
+    # The whole job took 2h18m-3h29m in December 2026 (Netlify upload alone
+    # ~2.5 h), and a run was cancelled at the old 210-minute limit on
+    # 2026-12-18. GitHub-hosted jobs stop at 360 minutes.
+    # netlify-cli's --timeout=9000 (below) limits each wait for Netlify (file
+    # diff before the upload, processing after it) to 150 minutes; the upload
+    # itself has no limit of its own, so this job limit is the overall cap.
+    timeout-minutes: 330
     # Read by the "report" job below.
     outputs:
       big: ${{ steps.sizes.outputs.big }}
