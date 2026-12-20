@@ -20,7 +20,10 @@ Etiketler: **[DOĞRULANDI]** ölçüldü/gözlendi · **[ÖLÇÜLDÜ]** yerel ta
 - **[ÖLÇÜLDÜ]** Yalnızca **73 dosya** değişti; hepsi haftalık sayfa. Sitemap, canonical, hreflang, JSON-LD, robots.txt, RSS, reklam, analitik ve
   affiliate çıktıları birebir aynı. Yeni sayfa, yönlendirme veya çeviri üretilmedi.
 - **[ÖLÇÜLDÜ]** Build süresi ve belleği artmadı: PR1 42 dk 33 sn / 10.862 MB, PR2 41 dk 34 sn / 10.792 MB (tek başına çalıştırılmış ölçümler).
-- **CI:** PR1'in 3 CI çalışmasının üçü de başarılı. PR2'nin CI'ı çalışıyor; sonuç PR sayfasında görülecek.
+- **CI:** PR #52'nin 3 CI çalışmasının üçü de başarılı.
+  - PR #53'ün son kod commit'inin iki CI çalışması başarılı (34,1 ve 35,6 dk).
+  - Aynı kodu içeren bir önceki commit'in iki çalışması ise **40 dakikalık zaman aşımıyla iptal edildi** (40 dk 17 sn).
+  - Neden kod değil, CI süre sınırı. Yalnızca CI işinin sınırını 60 dakikaya çıkardım: PR #52'ye ayrı commit `b4d8e75`, PR #53'e merge.
 - **Kritik altyapı riski [DOĞRULANDI]:** CI işi 40 dakikalık sınıra çok yakın: 34,7–38,9 dk. Gece deploy işi ise 210 dakikalık sınırda:
   18 Aralık'ta zaman aşımıyla iptal oldu. Bu sorun önceden vardı; bu PR'lardan kaynaklanmıyor (bkz. bölüm 9).
 
@@ -43,6 +46,7 @@ Etiketler: **[DOĞRULANDI]** ölçüldü/gözlendi · **[ÖLÇÜLDÜ]** yerel ta
 | `e4aa32b` Bayraklar | `layouts/partials/flag.html` |
 | `be1bdf3` Merkezi çözümleyici | `layouts/partials/func/entity-url.html` (yeni), `scripts/build-data.js` (`data/song_pages.json`), 17 şablon: `index.html`, `index.llms.txt`, `weekly/single.html`, `partials/chart-list.html`, `partials/mini-list.html`, `charts/platform.html`, `chart-albums/single.html`, `most-viewed/single.html`, `yt-daily/single.html`, `yt-artists/single.html`, `spotify/single.html`, `artist/single.html`, `artists/list.html`, `country/single.html`, `song/single.html`, `partials/schema/entity.html`, `partials/func/crumbs.html` |
 | (bu rapor) | `LINK_AUDIT_REPORT_TR.md` |
+| `b4d8e75` (PR #52'de, PR #53'e merge) | `.github/workflows/ci.yml`: `timeout-minutes` 40 → 60 |
 
 ## 4. Uygulama ayrıntıları
 
@@ -128,20 +132,20 @@ Aynı kodun iki çalışması arasında ±%10 oynama var. PR #53 süreyi veya be
 
 | İş akışı | Sınır | Gözlenen |
 |---|---|---|
-| `ci.yml` build işi | `timeout-minutes: 40` | PR #52: 34,7 / 35,8 / 38,9 dk (Hugo adımı 32,9–37,0 dk). Kasım ve Aralık başında 21–31 dk |
+| `ci.yml` build işi | `timeout-minutes: 40`, **60'a çıkarıldı** | PR #52: 34,7 / 35,8 / 38,9 dk (Hugo adımı 32,9–37,0 dk). PR #53: 34,1 / 35,6 dk başarılı; aynı kod 40 dk 17 sn'de **iptal**. Kasım ve Aralık başında 21–31 dk |
 | `fetch-data.yml` update işi (gece deploy) | `timeout-minutes: 210` | 16.12: 3 sa 29 dk · 17.12: 2 sa 18 dk · **18.12: 210 dk'da iptal** (yedek cron 06:52'de deploy etti) · 19.12: 3 sa 26 dk |
 | Bunun ayrıntısı (19.12) | | veri 7 dk, Hugo 36 dk, **Netlify yükleme 2 sa 36 dk** |
 
-- Site her gün büyüyor (katalog). CI yakında 40 dakikayı aşabilir; bu yalnızca CI'ı kırmızıya çevirir, deploy'u durdurmaz.
+- Site her gün büyüyor (katalog). CI 40 dakikayı aşmaya başladı. Bu yalnızca CI'ı kırmızıya çevirir, deploy'u durdurmaz. Sınır artık 60 dakika.
 - Gece deploy işi zaman aşımı sınırında. İptal olursa o gece site güncellenmez; yedek cron'lar 04:37 ve 07:17'de yeniden dener.
   PR #52 ve #53 bu süreyi artırmıyor. PR #52 yükleme boyutunu biraz azaltıyor (RSS 81 MB → 32 KB).
 - **Öneri (onayınızla):**
-  1. `ci.yml` için `timeout-minutes: 60`.
+  1. ~~`ci.yml` için `timeout-minutes: 60`~~: **uygulandı** (yalnızca CI; deploy etmez).
   2. `fetch-data.yml` update işi için 300–330 dk. GitHub'ın barındırılan runner sınırı 360 dk.
   3. Ayrı bir çalışma olarak, her gece ~200 bin dosyanın neden değiştiğinin incelenmesi. Değişmeyen sayfalar tarih damgası yüzünden
      değişiyor olabilir. Yükleme süresini kısaltmanın asıl yolu bu.
 
-  Bu değişiklikleri yapmadım.
+  2. ve 3. maddeleri yapmadım; deploy sürecini etkiledikleri için onayınız gerekiyor.
 
 ## 10. Kalan riskler ve sınırlamalar
 
@@ -154,10 +158,10 @@ Aynı kodun iki çalışması arasında ±%10 oynama var. PR #53 süreyi veya be
 
 ## 11. Üretime hazırlık ve önerilen sıra
 
-**Öneri:** Her iki PR da teknik olarak üretime hazır. Tüm yerel testler geçti; PR #52'nin CI'ı başarılı, PR #53'ün CI'ı çalışıyor.
+**Öneri:** Her iki PR da teknik olarak üretime hazır. Tüm yerel testler geçti ve iki PR'ın son kod commit'lerinin CI'ı başarılı.
 En güvenli sıra:
 
-1. PR #53'ün CI'ının yeşil olmasını bekleyin.
+1. PR'larda en son CI çalışmasının yeşil olduğunu kontrol edin.
 2. **PR #52**'yi varsayılan dala (`claude/analyze-kworb-metrics-2mIwb`) merge edin.
 3. İsterseniz önce yalnızca #52'yi bir gece yayında tutun; robots.txt ve sitemap'i 24 saat izleyin (PR #52 raporu, bölüm 18).
 4. **PR #53**'ü merge edin. #52 merge edilince GitHub, #53'ün tabanını varsayılan dala çevirmeyi önerir; gerekirse tabanı değiştirin.
