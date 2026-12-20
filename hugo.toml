@@ -21,6 +21,12 @@ summaryLength = 30
   changeFreq = "daily"
   priority = 0.5
 
+# RSS feeds list at most this many items. Without a limit the home feed
+# (/index.xml) listed every page of the site: ~318,000 items, 81 MB per request.
+# The weekly feed (/weekly/index.xml) has far fewer items and is not affected.
+[services.rss]
+  limit = 100
+
 [mediaTypes."text/plain"]
   suffixes = ["txt"]
 
