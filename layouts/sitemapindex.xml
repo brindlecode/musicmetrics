@@ -1,0 +1,26 @@
+{{- /* Root /sitemap.xml: Hugo's built-in index, except that a language split into parts
+  (partials/sitemap/chunks.html) is listed part by part instead of by its own sitemap URL. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{ range . }}
+  {{- $site := . }}
+  {{- $chunks := partial "sitemap/chunks.html" $site }}
+  {{- if $chunks }}
+  {{- range $chunks }}
+  <sitemap>
+    <loc>{{ .path | absURL }}</loc>
+    {{ if not $site.Lastmod.IsZero }}
+      <lastmod>{{ $site.Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{ end }}
+  </sitemap>
+  {{- end }}
+  {{- else }}
+  <sitemap>
+    <loc>{{ .SitemapAbsURL }}</loc>
+    {{ if not .Lastmod.IsZero }}
+      <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{ end }}
+  </sitemap>
+  {{- end }}
+  {{ end }}
+</sitemapindex>

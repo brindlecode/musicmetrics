@@ -1,0 +1,23 @@
+{{- /*
+  Per-language sitemap. Small languages: the same single file as Hugo's built-in template.
+  A language with more URLs than site.Params.sitemapChunkSize (English: ~318,000) is written
+  as /sitemap-<lang>-<n>.xml files, listed in /sitemap.xml (layouts/sitemapindex.xml); this
+  file then lists the same parts. See partials/sitemap/chunks.html.
+*/ -}}
+{{- $chunks := partial "sitemap/chunks.html" site -}}
+{{- if not $chunks -}}
+{{ partial "sitemap/urlset.xml" (where .Pages "Sitemap.Disable" "ne" true) }}
+{{- else -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range $chunks }}
+  {{- /* minify renames a resource to *.min.xml, so the minified text is published under the final name. */}}
+  {{- $xml := (resources.FromString (printf "_sitemap-src/%s" .path) (partial "sitemap/urlset.xml" .pages) | minify).Content }}
+  {{- $file := resources.FromString .path $xml }}
+  {{- $file.Publish }}
+  <sitemap>
+    <loc>{{ $file.Permalink }}</loc>
+  </sitemap>
+  {{- end }}
+</sitemapindex>
+{{- end }}

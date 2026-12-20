@@ -1,0 +1,20 @@
+{{- /*
+  Splits a language's sitemap into files of at most site.Params.sitemapChunkSize URLs
+  (the sitemap protocol allows 50,000 URLs and 50 MB per file).
+  Input: a Site. Returns a slice of dicts {path, pages}; empty when one file is enough.
+  Chunk files live at the site root (/sitemap-<lang>-<n>.xml): the English sitemap's
+  own URL, /en/sitemap.xml, is caught by the "/en/* /:splat 301!" rule in
+  static/_redirects, and no redirect rule matches the root paths.
+  Used by layouts/sitemap.xml (writes the files) and layouts/sitemapindex.xml (lists them).
+*/ -}}
+{{- $size := site.Params.sitemapChunkSize | default 40000 | int -}}
+{{- $pages := where .Pages "Sitemap.Disable" "ne" true -}}
+{{- $out := slice -}}
+{{- if gt (len $pages) $size -}}
+  {{- $n := int (math.Ceil (div (float (len $pages)) $size)) -}}
+  {{- range $i := seq $n -}}
+    {{- $chunk := after (mul (sub $i 1) $size) $pages | first $size -}}
+    {{- $out = $out | append (dict "path" (printf "sitemap-%s-%d.xml" $.Language.Lang $i) "pages" $chunk) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
