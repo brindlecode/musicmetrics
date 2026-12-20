@@ -37,7 +37,7 @@ _Son güncelleme: 26 Eylül 2026_
 - Yapısal veri: ItemList, Dataset, MusicGroup, MusicRecording, FAQPage, BreadcrumbList, Article, Organization, WebSite+SearchAction
 - Her sayfada "cevap kutusu" (Google öne çıkan snippet'leri ve yapay zekâ asistanlarının alıntılaması için)
 - Her sayfada canlı verili Sık Sorulan Sorular
-- `llms.txt` (ChatGPT, Claude, Perplexity için canlı özet), robots.txt'de yapay zekâ botlarına izin
+- `llms.txt` (ChatGPT, Claude, Perplexity için canlı özet), robots.txt'de arama motorlarına ve yapay zekâ arama/asistan botlarına izin; bant genişliğini tüketen birkaç ticari tarayıcıya kısıtlama (bkz. BOT_TRAFFIC_POLICY.md)
 - IndexNow: her güncellemede Bing/Yandex'e otomatik bildirim
 - Eski adreslerden 301 yönlendirmeleri (`/en/...`, `/spotify/...`, `/youtube/trending/...`)
 

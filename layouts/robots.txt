@@ -5,9 +5,6 @@ Disallow: /*/search/?
 Disallow: /admin/
 
 # AI assistants & answer engines are welcome to read and cite MusicMetrics.
-User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -34,5 +31,57 @@ Allow: /
 
 User-agent: CCBot
 Allow: /
+
+# Bandwidth protection (December 2026). These commercial crawlers used most of
+# the site's Netlify bandwidth. Each one is named by its own robots.txt token
+# (checked against the operator's crawler page); their user-initiated fetchers
+# (Shap-User, ExaUser, Epochal-User, Keenable-User, ElevenlabsBot, ChatGPT-User)
+# are separate tokens and are not affected. Search engines are not affected.
+# Rollback: delete the groups below (see BOT_TRAFFIC_POLICY.md).
+
+# Parallel Web Systems search index - https://parallel.ai/parallel-web-systems-bots
+User-agent: ShapBot
+Disallow: /
+
+# Exa search index - https://crawler.exa.ai/
+User-agent: ExaSearchBot
+Disallow: /
+
+# Epochal search index - https://epochal.com/crawler/epochal-search
+User-agent: Epochal-Search
+Disallow: /
+
+# SEO data vendor - https://dataforseo.com/dataforseo-bot
+User-agent: DataForSeoBot
+Disallow: /
+
+# Brand monitoring - https://awario.com/bots.html
+User-agent: AwarioBot
+Disallow: /
+
+# Keenable search index - https://keenable.ai/bot
+User-agent: KeenableBot
+Disallow: /
+
+# ElevenLabs AI training - https://elevenlabs.io/docs/bots
+User-agent: ElevenlabsCrawler
+Disallow: /
+
+# Ahrefs SEO index - https://ahrefs.com/robot
+User-agent: AhrefsBot
+Disallow: /
+
+# OpenAI model training only (OAI-SearchBot and ChatGPT-User stay allowed above)
+# https://developers.openai.com/api/docs/bots
+User-agent: GPTBot
+Disallow: /
+
+# ByteDance - token taken from its user agent; compliance is not documented
+User-agent: Bytespider
+Disallow: /
+
+# Reflection AI training - https://reflection.ai/bot
+User-agent: Reflectionbot
+Disallow: /
 
 Sitemap: {{ "sitemap.xml" | absURL }}
