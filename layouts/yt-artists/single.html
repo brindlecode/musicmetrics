@@ -20,7 +20,7 @@
         {{- range first 500 $list }}
           <tr>
             <td class="r big">{{ .rank }}</td>
-            <td><div class="cell-song">{{ with .image }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ end }}{{ if .page }}<a href="{{ cond .loc (printf "/artists/%s/" .slug | relLangURL) (printf "/artists/%s/" .slug) }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</div></td>
+            <td><div class="cell-song">{{ with .image }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ end }}{{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" .slug) }}{{ if $eu }}<a href="{{ $eu }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</div></td>
             <td class="r"><strong>{{ partial "func/num.html" .total }}</strong></td>
             <td class="r hide-m">{{ if .daily }}+{{ partial "func/num.html" .daily }}{{ else }}–{{ end }}</td>
             <td class="r hide-m">{{ .videos }}</td>

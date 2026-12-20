@@ -8,7 +8,7 @@ Languages: English (/), Türkçe (/tr/), Español (/es/), Português (/pt/), Deu
 
 ## Current global top 10 (MusicMetrics Global 200)
 {{ range first 10 site.Data.charts.global.items }}
-{{ .rank }}. {{ .title }} — {{ .artist }} (charting in {{ .countries }} countries, {{ .charts }} charts){{ with .song }} {{ printf "/songs/%s/" . | absURL }}{{ end }}
+{{ .rank }}. {{ .title }} — {{ .artist }} (charting in {{ .countries }} countries, {{ .charts }} charts){{ with partial "func/entity-url.html" (dict "kind" "song" "slug" .song) }} {{ . | absURL }}{{ end }}
 {{- end }}
 
 ## Number one songs right now

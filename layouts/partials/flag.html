@@ -1,5 +1,9 @@
-{{- /* Flag image for a country code ("global" = globe). Self-hosted PNGs from flag-icons (MIT). */ -}}
+{{- /* Flag image for a country code ("global" = globe). Self-hosted PNGs from flag-icons (MIT).
+  Codes without a flag file (old archived chart ids such as deezer_cs, deezer_dd) render nothing rather
+  than a broken image. Always called through partialCached, so the file check runs once per code. */ -}}
 {{- $cc := . -}}
 {{- $src := cond (eq $cc "global") "/flags/global.svg" (printf "/flags/%s.png" $cc) -}}
+{{- if fileExists (path.Join "static" $src) -}}
 <img class="flag" src="{{ $src }}" width="20" height="15" alt="" loading="lazy" decoding="async">
+{{- end -}}
 {{- /**/ -}}

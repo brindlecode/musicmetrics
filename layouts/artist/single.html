@@ -51,7 +51,7 @@
           <tbody>
           {{- range $a.songs }}
             <tr>
-              <td><div class="cell-song">{{ with .img }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ end }}<span>{{ if .page }}<a href="{{ cond .loc (printf "/songs/%s/" (replace .k "--" "-") | relLangURL) (printf "/songs/%s/" (replace .k "--" "-")) }}">{{ .t }}</a>{{ else }}{{ .t }}{{ end }}{{ if ne .a $a.name }}<br><span class="muted small">{{ .a }}</span>{{ end }}</span></div></td>
+              <td><div class="cell-song">{{ with .img }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ end }}<span>{{ $eu := partial "func/entity-url.html" (dict "kind" "song" "slug" (replace .k "--" "-")) }}{{ if $eu }}<a href="{{ $eu }}">{{ .t }}</a>{{ else }}{{ .t }}{{ end }}{{ if ne .a $a.name }}<br><span class="muted small">{{ .a }}</span>{{ end }}</span></div></td>
               <td class="r big{{ if not .on }} muted{{ end }}">#{{ .best }}</td>
               <td class="r">{{ if .on }}{{ .n }}{{ else }}<span class="muted small">{{ i18n "past" }}</span>{{ end }}</td>
               <td class="r hide-m">{{ if and (gt .g 0) (le .g 200) }}#{{ .g }}{{ else }}–{{ end }}</td>
@@ -127,7 +127,7 @@
         <div class="acard">
           {{ with .image }}<img src="{{ . }}" alt="" width="160" height="160" loading="lazy">{{ else }}<div class="ph">{{ substr .name 0 1 }}</div>{{ end }}
           <span class="acard__rank">#{{ .rank }}</span>
-          <a class="acard__name" href="{{ cond .loc (printf "/artists/%s/" .slug | relLangURL) (printf "/artists/%s/" .slug) }}">{{ .name }}</a>
+          {{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" .slug) }}{{ if $eu }}<a class="acard__name" href="{{ $eu }}">{{ .name }}</a>{{ else }}<span class="acard__name">{{ .name }}</span>{{ end }}
           <span class="acard__meta">{{ i18n "songs_count" (dict "Count" (int (len .songs))) }}</span>
         </div>
         {{- end }}{{ end }}
