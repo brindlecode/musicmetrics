@@ -561,6 +561,12 @@ async function main() {
   for (const ch of Object.values(out)) writeJSON(path.join(DATA_DIR, 'charts', `${ch.id}.json`), ch);
   writeJSON(path.join(DATA_DIR, 'artists.json'), artistsOut);
   writeJSON(path.join(DATA_DIR, 'songs.json'), songsOut);
+  // Lookup for links (layouts/partials/func/entity-url.html): song slug -> 1 when the song also has
+  // translated pages, 0 when it only has the English page. Same rule as content/_gen/songs/_content.gotmpl
+  // (two keys can share a slug; the page is translated if either is).
+  const songPagesBySlug = {};
+  for (const x of Object.values(songsOut)) songPagesBySlug[x.slug] = (songPagesBySlug[x.slug] || 0) | (x.loc ? 1 : 0);
+  writeJSON(path.join(DATA_DIR, 'song_pages.json'), songPagesBySlug);
   writeJSON(path.join(DATA_DIR, 'countries.json'), countriesOut);
   writeJSON(path.join(DATA_DIR, 'albums.json'), albumList);
   writeJSON(path.join(DATA_DIR, 'youtube_most_viewed.json'), mostViewed);

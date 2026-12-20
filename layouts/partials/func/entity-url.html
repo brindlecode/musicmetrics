@@ -1,0 +1,29 @@
+{{- /*
+  The one place that turns a song or artist slug into a link. Input: dict "kind" ("song" or "artist") "slug".
+  Returns the URL of a page that really is generated, using the same data as the content adapters
+  (content/_gen/songs/_content.gotmpl, content/_gen/artists/_content.gotmpl):
+    A. the page in the current language, when it exists (English always; other languages only for
+       translated entries);
+    B. otherwise the English page;
+    C. otherwise "" - the caller then shows the name as plain text.
+  Flags stored with charts and weekly archives (sl, loc, al, page) are not trusted: an archived week keeps
+  the flags of that week, after which a song can lose its translated page or, 180 days after it left the
+  charts, its page altogether.
+  Cost: two map lookups (data/song_pages.json, data/artists.json), no file system access.
+*/ -}}
+{{- $url := "" -}}
+{{- $slug := .slug | default "" -}}
+{{- if $slug -}}
+  {{- $found := false -}}
+  {{- $loc := false -}}
+  {{- if eq .kind "artist" -}}
+    {{- with index site.Data.artists $slug }}{{ $found = true }}{{ $loc = .loc }}{{ end -}}
+  {{- else -}}
+    {{- if isset site.Data.song_pages $slug }}{{ $found = true }}{{ $loc = eq (int (index site.Data.song_pages $slug)) 1 }}{{ end -}}
+  {{- end -}}
+  {{- if $found -}}
+    {{- $path := printf "/%ss/%s/" .kind $slug -}}
+    {{- $url = cond $loc ($path | relLangURL) $path -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

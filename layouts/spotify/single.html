@@ -29,8 +29,8 @@
         <div class="row__pos"><span class="row__rank">{{ $r.r }}</span>{{ partialCached "move.html" $r.ch (printf "%v" $r.ch) site.Language.Lang }}</div>
         {{- if $r.img }}<img class="row__art" src="{{ $r.img }}" alt="" width="56" height="56" loading="{{ if lt $i 8 }}eager{{ else }}lazy{{ end }}" decoding="async">{{ else }}<span class="row__art ph" aria-hidden="true">♪</span>{{ end }}
         <div class="row__main">
-          {{- if $r.song }}<a class="row__title" href="{{ cond $r.sl (printf "/songs/%s/" $r.song | relLangURL) (printf "/songs/%s/" $r.song) }}">{{ $r.t }}</a>{{ else }}<span class="row__title">{{ $r.t }}</span>{{ end }}
-          <span class="row__artist">{{ range $j, $a := $r.ar }}{{ if $j }}, {{ end }}{{ if $a.page }}<a href="{{ cond $a.loc (printf "/artists/%s/" $a.s | relLangURL) (printf "/artists/%s/" $a.s) }}">{{ $a.n }}</a>{{ else }}{{ $a.n }}{{ end }}{{ end }}</span>
+          {{- $eu := partial "func/entity-url.html" (dict "kind" "song" "slug" $r.song) }}{{ if $eu }}<a class="row__title" href="{{ $eu }}">{{ $r.t }}</a>{{ else }}<span class="row__title">{{ $r.t }}</span>{{ end }}
+          <span class="row__artist">{{ range $j, $a := $r.ar }}{{ if $j }}, {{ end }}{{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" $a.s) }}{{ if $eu }}<a href="{{ $eu }}">{{ $a.n }}</a>{{ else }}{{ $a.n }}{{ end }}{{ end }}</span>
           <span class="row__sub row__sub--m">{{ i18n "peak_short" }} {{ $r.pk }} · {{ i18n "weeks_count" (dict "Count" (int $r.w)) }}</span>
         </div>
         <div class="row__metric"></div>
@@ -47,7 +47,7 @@
       <div class="section-head"><h2>{{ i18n "sp_top_artists" (dict "Country" $cn) }}</h2><a href="https://charts.spotify.com/charts/view/artist-{{ $cc }}-weekly/{{ $sp.week }}" target="_blank" rel="nofollow noopener">Spotify ↗</a></div>
       <ol class="mini">
         {{- range . }}
-        <li><span class="mini__rank">#{{ .r }}</span>{{ with .img }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ else }}<span></span>{{ end }}<span style="min-width:0">{{ if .page }}<a class="mini__t" href="{{ cond .loc (printf "/artists/%s/" .s | relLangURL) (printf "/artists/%s/" .s) }}">{{ .n }}</a>{{ else }}<span class="mini__t">{{ .n }}</span>{{ end }}<span class="mini__a">{{ i18n "weeks_count" (dict "Count" (int .w)) }} · {{ i18n "peak_short" }} {{ .pk }}</span></span><span class="mini__m">{{ partialCached "move.html" .ch (printf "%v" .ch) site.Language.Lang }}</span></li>
+        <li><span class="mini__rank">#{{ .r }}</span>{{ with .img }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ else }}<span></span>{{ end }}<span style="min-width:0">{{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" .s) }}{{ if $eu }}<a class="mini__t" href="{{ $eu }}">{{ .n }}</a>{{ else }}<span class="mini__t">{{ .n }}</span>{{ end }}<span class="mini__a">{{ i18n "weeks_count" (dict "Count" (int .w)) }} · {{ i18n "peak_short" }} {{ .pk }}</span></span><span class="mini__m">{{ partialCached "move.html" .ch (printf "%v" .ch) site.Language.Lang }}</span></li>
         {{- end }}
       </ol>
     </section>

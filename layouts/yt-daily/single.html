@@ -20,7 +20,7 @@
         {{- range first 200 $list }}
           <tr>
             <td class="r big">{{ .rank }}</td>
-            <td><div class="cell-song"><img src="https://i.ytimg.com/vi/{{ .video_id }}/default.jpg" alt="" width="53" height="40" style="width:53px" loading="lazy"><span><strong>{{ .title }}</strong><br><span class="muted small">{{ if .a }}<a href="{{ cond .al (printf "/artists/%s/" .a | relLangURL) (printf "/artists/%s/" .a) }}">{{ .artist }}</a>{{ else }}{{ .artist }}{{ end }}</span></span></div></td>
+            <td><div class="cell-song"><img src="https://i.ytimg.com/vi/{{ .video_id }}/default.jpg" alt="" width="53" height="40" style="width:53px" loading="lazy"><span><strong>{{ .title }}</strong><br><span class="muted small">{{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" .a) }}{{ if $eu }}<a href="{{ $eu }}">{{ .artist }}</a>{{ else }}{{ .artist }}{{ end }}</span></span></div></td>
             <td class="r"><strong>+{{ lang.FormatNumberCustom 0 .views_day }}</strong></td>
             <td class="r hide-m">{{ with .views_week }}+{{ partial "func/num.html" . }}{{ else }}–{{ end }}</td>
             <td class="r hide-m">{{ partial "func/num.html" .views }}</td>

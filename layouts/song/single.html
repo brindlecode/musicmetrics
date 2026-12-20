@@ -10,7 +10,7 @@
       <div>
         <span class="eyebrow eyebrow--accent">{{ i18n "song" }}{{ if and $s.on (gt $s.grank 0) (le $s.grank 200) }} · #{{ $s.grank }} {{ i18n "global_200" }}{{ else if not $s.on }} · {{ i18n "not_charting" }}{{ end }}</span>
         <h1>{{ $s.title }}</h1>
-        <p class="profile__by">{{ range $j, $a := $s.artists }}{{ if $j }}, {{ end }}{{ if $a.page }}<a href="{{ cond $a.loc (printf "/artists/%s/" $a.s | relLangURL) (printf "/artists/%s/" $a.s) }}">{{ $a.n }}</a>{{ else }}{{ $a.n }}{{ end }}{{ end }}</p>
+        <p class="profile__by">{{ range $j, $a := $s.artists }}{{ if $j }}, {{ end }}{{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" $a.s) }}{{ if $eu }}<a href="{{ $eu }}">{{ $a.n }}</a>{{ else }}{{ $a.n }}{{ end }}{{ end }}</p>
         <p class="muted small">{{ with $s.album }}{{ i18n "album" }}: {{ . }} · {{ end }}{{ with $s.genre }}{{ . }} · {{ end }}{{ with $s.release }}{{ i18n "released" }} {{ (time.AsTime .) | time.Format ":date_medium" }}{{ end }}</p>
         <div class="profile__actions">
           {{- with $s.video_id }}<button class="btn" type="button" data-yt="{{ . }}">{{ partialCached "icons.html" (dict "n" "play" "s" 16) "play" 16 }}{{ i18n "play_video" }}</button>{{ end }}
@@ -83,10 +83,10 @@
     {{- $a0 := index $s.artists 0 -}}
     {{- with and $a0 $a0.s (index site.Data.artists $a0.s) }}{{ $others := where .songs "k" "ne" $s.key }}{{ with $others }}
     <section class="section">
-      <div class="section-head"><h2>{{ i18n "more_by" (dict "Name" $a0.n) }}</h2><a href="{{ cond $a0.loc (printf "/artists/%s/" $a0.s | relLangURL) (printf "/artists/%s/" $a0.s) }}">{{ i18n "view_artist" }} →</a></div>
+      <div class="section-head"><h2>{{ i18n "more_by" (dict "Name" $a0.n) }}</h2>{{ $eu := partial "func/entity-url.html" (dict "kind" "artist" "slug" $a0.s) }}{{ with $eu }}<a href="{{ . }}">{{ i18n "view_artist" }} →</a>{{ end }}</div>
       <ol class="mini">
         {{- range first 8 . }}
-        <li><span class="mini__rank">#{{ .best }}</span>{{ with .img }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ else }}<span></span>{{ end }}<span style="min-width:0">{{ if .page }}<a class="mini__t" href="{{ cond .loc (printf "/songs/%s/" (replace .k "--" "-") | relLangURL) (printf "/songs/%s/" (replace .k "--" "-")) }}">{{ .t }}</a>{{ else }}<span class="mini__t">{{ .t }}</span>{{ end }}<span class="mini__a">{{ i18n "charts_count" (dict "Count" (int .n)) }}</span></span><span class="mini__m">{{ with .v }}{{ partial "func/num.html" . }}{{ end }}</span></li>
+        <li><span class="mini__rank">#{{ .best }}</span>{{ with .img }}<img src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ else }}<span></span>{{ end }}<span style="min-width:0">{{ $eu := partial "func/entity-url.html" (dict "kind" "song" "slug" (replace .k "--" "-")) }}{{ if $eu }}<a class="mini__t" href="{{ $eu }}">{{ .t }}</a>{{ else }}<span class="mini__t">{{ .t }}</span>{{ end }}<span class="mini__a">{{ i18n "charts_count" (dict "Count" (int .n)) }}</span></span><span class="mini__m">{{ with .v }}{{ partial "func/num.html" . }}{{ end }}</span></li>
         {{- end }}
       </ol>
     </section>
